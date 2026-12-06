@@ -22,8 +22,6 @@ The framework coordinates optimization, control, and dynamic simulation across m
 | Distributed AGC | 4 seconds | Allocates secondary frequency regulation commands. |
 | Transmission–distribution data exchange | 1 second | Exchanges active power and bus voltage information. |
 
-Place the framework image at `figures/framework.png` relative to this README.
-
 ## Requirements
 
 | Component | Purpose |
