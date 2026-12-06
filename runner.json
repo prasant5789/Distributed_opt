@@ -1,0 +1,54 @@
+{
+  "broker": false,
+  "federates": [
+    {
+      "directory": "./Transmission",
+      "exec": "python -u TransmissionSim.py",
+      "host": "localhost",
+      "name": "TransmissionSim"
+    },
+	{
+      "directory": "./Controller_Thermal",
+      "exec": "python -u Controller_Thermal3.py",
+      "host": "localhost",
+      "name": "Controller_Thermal3"
+    },
+	{
+      "directory": "./Controller_Thermal",
+      "exec": "python -u Controller_Thermal4.py",
+      "host": "localhost",
+      "name": "Controller_Thermal4"
+    },
+	{
+      "directory": "./Controller_Thermal",
+      "exec": "python -u Controller_Thermal5.py",
+      "host": "localhost",
+      "name": "Controller_Thermal5"
+    },
+    {
+      "directory": "./Aggregator_DER/Aggregator_DER_34Bus",
+      "exec": "python -u Aggregator_DER_34Bus.py",
+      "host": "localhost",
+      "name": "Aggregator_DER_34Bus"
+    },
+    {
+      "directory": "./Aggregator_DER/Aggregator_DER_8500Node",
+      "exec": "python -u Aggregator_DER_8500Node.py",
+      "host": "localhost",
+      "name": "Aggregator_DER_8500Node"
+    },
+    {
+      "directory": "./Distribution/34Bus",
+      "exec": "python -u 34Bus.py",
+      "host": "localhost",
+      "name": "34Bus"
+    },
+    {
+      "directory": "./Distribution/8500Node",
+      "exec": "python -u 8500Node.py",
+      "host": "localhost",
+      "name": "8500Node"
+    }
+  ],
+  "name": "CPDS_Cosimulation_HELICSRunner"
+}

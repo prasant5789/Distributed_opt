@@ -1,0 +1,23 @@
+{
+  "name": "Aggregator_DER_8500Node",
+  "coreType": "zmq",
+  "core_init_string": "1",
+  "filename": "/path/to/file",
+  "loglevel": 5,
+  "period": 0.01,
+  "simulation_step_time": 1,
+  "total_time": 900,
+  "num_DER": 10,
+  "subscriptions": {
+    "transmission_freq": {
+      "element_name": "Bus No.",
+      "element_type": "Bus",
+      "sub_interval": 1,
+      "topic": "TransmissionSim/frequency",
+      "required": true,
+      "type": "string",
+      "unit": "Hz",
+      "value": "frequency"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "total_time": 900,
+  "coreType": "zmq",
+  "loglevel": 5,
+  "name": "TransmissionSim",
+  "simulation_step_time": 0.5,
+  "period": 0.01,
+  "ACE_interval": 0.5,
+  "publications": {
+    "transmission_voltage/bus_4": {
+      "pub_interval": 1,
+      "type": "complex",
+      "global": true,
+      "unit": "pu",
+      "vbase": 69,
+      "vbase_unit": "kv",
+      "topic": "TransmissionSim/Voltage_4",
+      "value": "Voltage",
+      "element_name": "4",
+      "element_type": "Bus"
+    },
+    "transmission_voltage/bus_9": {
+      "pub_interval": 1,
+      "type": "complex",
+      "global": true,
+      "unit": "pu",
+      "vbase": 138,
+      "vbase_unit": "kv",
+      "topic": "TransmissionSim/Voltage_9",
+      "value": "Voltage",
+      "element_name": "9",
+      "element_type": "Bus"
+    },
+	"transmission_frequency": {
+      "pub_interval": 1,
+      "type": "string",
+      "global": true,
+      "unit": "pu",
+      "fbase": 60,
+      "fbase_unit": "pu",
+      "topic": "TransmissionSim/frequency",
+      "value": "frequency",
+      "element_name": "9",
+      "element_type": "Bus"
+    }
+  },
+  "step_time": 1,
+  "subscriptions": {
+    "34Bus": {
+      "type": "complex",
+      "required": true,
+      "sub_interval": 1,
+      "topic": "34Bus/Totalpower",
+      "value": "Powers",
+      "element_name": "4",
+      "bus_PQ_index": 2
+    },
+    "8500Node": {
+      "type": "complex",
+      "required": true,
+      "sub_interval": 1,
+      "topic": "8500Node/Totalpower",
+      "value": "Powers",
+      "element_name": "9",
+      "bus_PQ_index": 5
+    }
+  },
+  "uninterruptible": true 
+}

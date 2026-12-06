@@ -1,0 +1,62 @@
+{
+  "name": "Controller_Thermal3",
+  "coreType": "zmq",
+  "core_init_string": "1",
+  "filename": "/path/to/file",
+  "loglevel": 5,
+  "period": 0.01,
+  "simulation_step_time": 1,
+  "total_time":  900,
+  "num_TurbineGov": 1,
+  "endpoints": [
+    {
+      "name": "Controller_Thermal3/channel1",
+      "type": "AGC_Thermal3",
+      "destination": "TransmissionSim",
+      "global": true
+    },
+	{
+      "name": "Controller_Thermal3/channel1",
+      "type": "AGC_Thermal3",
+      "destination": "Controller_Thermal2",
+      "global": true
+    }
+  ],
+  "filters":[
+    {
+      "names": "filter2/channel1",
+      "sourcetarget": "Controller_Thermal3/channel1",
+      "mode": "source",
+      "operation": "delay",
+      "properties":
+      {
+        "name": "delay",
+        "value": 0.16
+      }
+    }
+  ],
+  "publications": {
+      "AGC_signal": {
+        "pub_interval": 2,
+        "element_name": "Controller2",
+        "element_type": "",
+        "topic": "AGC_signal2",
+        "type": "vector",
+        "value": "AGC",
+        "unit": "100_MW"
+    }
+  },
+  "subscriptions": {
+    "transmission_freq": {
+      "element_name": "Bus No.",
+      "element_type": "Bus",
+      "sub_interval": 1,
+      "topic": "TransmissionSim/frequency",
+      "required": true,
+      "type": "string",
+      "unit": "Hz",
+      "value": "frequency"
+    }
+  }
+
+}
